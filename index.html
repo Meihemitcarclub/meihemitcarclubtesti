@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meihemit Car Club</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img href="index.html"><img src="meihemitcarclublogo.png" alt="Meihemit Car Club logo" class="logo" />
+    </div>
+    <nav id="navbar">
+      <a href="index.html">Etusivu</a>
+      <a href="palvelut.html">Palvelut</a>
+      <a href="meista.html">Meistä</a>
+      <a href="liity.html">Liity Klubiin</a>
+      <a href="yhteystiedot.html">Yhteystiedot</a>
+    </nav>Hae jäseneksi
+    <button id="nav-toggle" aria-label="Avaa valikko">☰</button>
+  </header>
+<section id="etusivu" class="hero">
+    <div class="hero-content">
+      <h1>Rehtiä ja ammattitaitoista</h1>
+      <div class="buttons">
+        <a href="meista.html" class="btn">Lue lisää</a>
+        <a href="yhteystiedot.html" class="btn primary">Varaa aika</a>
+      </div>
+    </div>
+  </section>
+<section id="palvelut.html" class="services">
+    <div class="service">
+      <h2>Korjauspalvelut</h2>
+      <p>Huollot, korjaukset, katsastusvalmistelut</p>
+    </div>
+    <div class="service">
+      <h2>Detailing</h2>
+      <p>Pesut, pinnoitukset, sisäpuhdistus</p>
+    </div>
+  </section>
+  <section id="meista.html" class="about">
+    <h2>Meihemit Car Club</h2>
+    <p>
+      Meihemit Car Club on Turussa perustettu yhteisö autojen ystäville. 
+Järjestämme vauhdikkaita autotapahtumia, tarjoamme elämyksellistä autoteemaista tekemistä ja
+huolehdimme ajokistasi ammattitason korjaus- ja detailing-palveluilla.
+    </p>
+  </section>
+  <section id="liity.html" class="join">
+    <h2>Liity Meihemit Car Clubiin</h2>
+    <p>Alennukset, tapahtumat, yhteisön tuki</p>
+    <a href="#yhteystiedot.html" class="btn primary">Liity nyt</a>
+  </section>
+  <footer id="yhteystiedot">
+    <p>Puhelin: 045 239 1905 | Email: meihemitry@gmail.com</p>
+    <p>Osoite: Härjänkurkuntie 67, 21250 Masku</p>
+    <p>© Meihemit RY</p>
+  <p><a href="ehdot.html">Palveluehdot</a> | <a href="tietosuoja.html">Tietosuojaseloste</a></p>
+</footer>
+
+  <script>
+    // Mobiilinavigaatio
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+      document.getElementById('navbar').classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

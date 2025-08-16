@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palvelut - Meihemit Car Club</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Popup-tyyli */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .popup-content {
+      background: var(--dark-gray);
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 450px;
+      width: 90%;
+      color: var(--white);
+    }
+    .popup h2 { margin-bottom: 1rem; }
+    .popup label { display: block; margin-top: 0.7rem; }
+    .popup input, .popup select {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.3rem;
+      border: 1px solid var(--red);
+      border-radius: 6px;
+      background: #111;
+      color: var(--white);
+    }
+    .popup .btn {
+      margin-top: 1rem;
+      width: 100%;
+    }
+    .close-btn {
+      float: right;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <a href="index.html">
+        <img src="meihemitcarclublogo.png" alt="Meihemit Car Club logo" class="logo">
+      </a>
+    </div>
+    <nav id="navbar">
+      <a href="index.html">Etusivu</a>
+      <a href="palvelut.html">Palvelut</a>
+      <a href="meista.html">Meistä</a>
+      <a href="liity.html">Liity Klubiin</a>
+      <a href="yhteystiedot.html">Yhteystiedot</a>
+    </nav>
+    <button id="nav-toggle" aria-label="Avaa valikko">☰</button>
+  </header>
+
+  <main class="palvelut-container">
+    <!-- Detailing -->
+    <section id="detailing">
+      <div class="card">
+        <h2>Detailing</h2>
+        <div class="table-wrapper">
+          <table class="price-list">
+            <tbody>
+              <tr><td>Peruspesu</td><td>39 €</td></tr>
+              <tr><td>Vahapesu</td><td>69 €</td></tr>
+              <tr><td>Käsinpesu + sisäpuhdistus</td><td>129 €</td></tr>
+              <tr><td>Kovavahaus</td><td>199 €</td></tr>
+              <tr><td>Keraaminen pinnoite</td><td>alk. 499 €</td></tr>
+              <tr><td>Sisäpuhdistus</td><td>89 €</td></tr>
+              <tr><td>Tekstiilipesu</td><td>149 €</td></tr>
+              <tr><td>Nahkapenkkien käsittely</td><td>99 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn primary" onclick="openPopup('detailing')">Varaa tästä</button>
+      </div>
+    </section>
+
+    <!-- Huolto -->
+    <section id="huolto">
+      <div class="card">
+        <h2>Huolto</h2>
+        <div class="table-wrapper">
+          <table class="price-list">
+            <tbody>
+              <tr><td>Öljynvaihto</td><td>alk. 89 €</td></tr>
+              <tr><td>Ilmansuodattimen vaihto</td><td>49 €</td></tr>
+              <tr><td>Raitisilmasuodattimen vaihto</td><td>59 €</td></tr>
+              <tr><td>Sytytystulppien vaihto</td><td>alk. 99 €</td></tr>
+              <tr><td>Jarruhuolto</td><td>alk. 149 €</td></tr>
+              <tr><td>Ilmastointihuolto</td><td>129 €</td></tr>
+              <tr><td>Katsastusvalmistelu</td><td>99 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn primary" onclick="openPopup('huolto')">Varaa tästä</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- VARAUS POPUP -->
+  <div class="popup" id="varausPopup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup()">&times;</span>
+      <h2>Varaa aika</h2>
+      <form id="bookingForm">
+        <input type="hidden" name="category" id="categoryInput">
+
+        <label>Nimi</label>
+        <input type="text" name="name" required>
+
+        <label>Sähköposti</label>
+        <input type="email" name="email" required>
+
+        <label>Päivämäärä</label>
+        <input type="date" name="date" required>
+
+        <label>Kellonaika</label>
+        <input type="time" name="time" required>
+
+        <label>Palvelu</label>
+        <select name="service" id="serviceSelect" required></select>
+
+        <button type="submit" class="btn primary">Lähetä varaus</button>
+      </form>
+    </div>
+  </div>
+
+  <footer id="yhteystiedot">
+    <p>Puhelin: 045 239 1905 | Email: meihemitry@gmail.com</p>
+    <p>Osoite: Härjänkurkuntie 67, 21250 Masku</p>
+    <p>© Meihemit RY</p>
+    <p><a href="ehdot.html">Palveluehdot</a> | <a href="tietosuoja.html">Tietosuojaseloste</a></p>
+  </footer>
+
+  <script>
+    // mobiilinavi
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+      document.getElementById('navbar').classList.toggle('show');
+    });
+
+    // palvelulistat
+    const services = {
+      huolto: [
+        "Öljynvaihto","Ilmansuodattimen vaihto","Raitisilmasuodattimen vaihto",
+        "Sytytystulppien vaihto","Jarruhuolto","Ilmastointihuolto","Katsastusvalmistelu"
+      ],
+      detailing: [
+        "Peruspesu","Vahapesu","Käsinpesu + sisäpuhdistus",
+        "Kovavahaus","Keraaminen pinnoite","Sisäpuhdistus",
+        "Tekstiilipesu","Nahkapenkkien käsittely"
+      ]
+    };
+
+    function openPopup(category) {
+      document.getElementById('varausPopup').style.display = 'flex';
+      document.getElementById('categoryInput').value = category;
+
+      // täytetään select oikealla listalla
+      const select = document.getElementById('serviceSelect');
+      select.innerHTML = "";
+      services[category].forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        select.appendChild(opt);
+      });
+    }
+    function closePopup() {
+      document.getElementById('varausPopup').style.display = 'none';
+    }
+
+    // demo submit
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert("Varaus vastaanotettu! Saat vahvistuksen sähköpostilla.");
+      closePopup();
+    });
+  </script>
+</body>
+</html>

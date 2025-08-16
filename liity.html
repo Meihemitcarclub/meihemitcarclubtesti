@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liity Klubiin - Meihemit Car Club</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <a href="index.html"><img src="meihemitcarclublogo.png" alt="Meihemit Car Club logo" class="logo" /></a>
+    </div>
+    <nav id="navbar">
+      <a href="index.html">Etusivu</a>
+      <a href="palvelut.html">Palvelut</a>
+      <a href="meista.html">Meistä</a>
+      <a href="liity.html">Liity Klubiin</a>
+      <a href="yhteystiedot.html">Yhteystiedot</a>
+    </nav>
+    <button id="nav-toggle" aria-label="Avaa valikko">☰</button>
+  </header>
+
+  <section class="join">
+    <h2>Liity Meihemit Car Clubiin</h2>
+    <p>Täytä alla oleva lomake ja kerro, miten haluat olla mukana toiminnassa.</p>
+
+    <form>
+      <label for="name">Nimi:</label><br />
+      <input type="text" id="name" name="name" required /><br /><br />
+
+      <label for="email">Sähköposti:</label><br />
+      <input type="email" id="email" name="email" required /><br /><br />
+
+      <label for="phone">Puhelinnumero:</label><br />
+      <input type="tel" id="phone" name="phone" /><br /><br />
+
+      <label for="role">Rooli klubissa:</label><br />
+      <select id="role" name="role" required>
+        <option value="">-- Valitse --</option>
+        <option value="kannattaja">Kannattaja</option>
+        <option value="jasen">Haen jäsenyyttä</option>
+        <option value="tapahtumat">Haluan osallistua tapahtumien järjestämiseen</option>
+        <option value="muu">Muu</option>
+      </select><br /><br />
+
+      <label for="message">Lisätietoja itsestäsi tai toiveistasi:</label><br />
+      <textarea id="message" name="message"></textarea><br /><br />
+
+      <button type="submit" class="btn primary">Lähetä hakemus</button>
+    </form>
+  </section>
+
+  <footer id="yhteystiedot">
+    <p>Puhelin: 045 239 1905 | Email: meihemitry@gmail.com</p>
+    <p>Osoite: Härjänkurkuntie 67, 21250 Masku</p>
+    <p>© Meihemit RY</p>
+  <p><a href="ehdot.html">Palveluehdot</a> | <a href="tietosuoja.html">Tietosuojaseloste</a></p>
+</footer>
+
+  <script>
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+      document.getElementById('navbar').classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

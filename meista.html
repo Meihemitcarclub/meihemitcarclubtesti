@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meistä - Meihemit Car Club</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <a href="index.html"><img src="meihemitcarclublogo.png" alt="Meihemit Car Club logo" class="logo" /></a>
+    </div>
+    <nav id="navbar">
+      <a href="index.html">Etusivu</a>
+      <a href="palvelut.html">Palvelut</a>
+      <a href="meista.html">Meistä</a>
+      <a href="liity.html">Liity Klubiin</a>
+      <a href="yhteystiedot.html">Yhteystiedot</a>
+    </nav>
+    <button id="nav-toggle" aria-label="Avaa valikko">☰</button>
+  </header>
+  <section class="about">
+    <h2>Meistä - Meihemit Car Club</h2>
+    <p>Meihemit Car Club sai alkunsa Turussa muutaman autohullun ystävän ideasta: mitä jos luotaisiin paikka, jossa voisi jakaa intohimon autoihin, kokea vauhtia yhdessä ja pitää menopelit huippukunnossa?
+Pian autotallikeskustelut kasvoivat tapahtumiksi, tapahtumat toivat yhteen uusia ystäviä, ja ystävistä syntyi vahva yhteisö – Meihemit.
+
+Meillä autoilu ei ole vain harrastus, vaan elämäntapa. Järjestämme näyttäviä ja vauhdikkaita autotapahtumia, joissa moottorien jylinä ja hyvä fiilis täyttävät ilman. Pidämme huolta myös siitä, että ajokkisi on aina parhaassa iskussa – ammattitasoisilla korjaus- ja detailing-palveluillamme.
+
+Meitä yhdistää rakkaus autoihin, tekemisen meininki ja lämmin yhteishenki. Turun hengessä olemme vähän rosoisia, paljon sydämellisiä ja täynnä energiaa – tervetuloa mukaan!</p>
+  </section>
+  <footer id="yhteystiedot">
+    <p>Puhelin: 045 239 1905 | Email: meihemitry@gmail.com</p>
+    <p>Osoite: Härjänkurkuntie 67, 21250 Masku</p>
+    <p>© Meihemit RY</p>
+  <p><a href="ehdot.html">Palveluehdot</a> | <a href="tietosuoja.html">Tietosuojaseloste</a></p>
+</footer>
+  <script>
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+      document.getElementById('navbar').classList.toggle('show');
+    });
+  </script>
+</body>
+</html>
